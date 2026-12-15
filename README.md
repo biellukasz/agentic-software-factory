@@ -1,0 +1,238 @@
+# Agentic Software Factory
+
+**An open engineering lab exploring how to build, orchestrate,
+secure, and verify AI-powered software delivery systems.**
+
+This repository documents the incremental development of an
+Agentic Software Factory using Kubernetes, cloud-native technologies,
+deterministic workflows, and AI coding agents.
+
+The project combines hands-on experiments, architectural decisions,
+reproducible tutorials, and failure analysis.
+
+## Motivation
+
+AI coding agents are changing how software is written.
+
+As code generation becomes faster, engineering teams face a different
+set of challenges. Reviewing changes, verifying correctness, managing
+permissions, controlling costs, and maintaining production reliability
+all become increasingly important.
+
+What happens when AI agents can generate software faster than humans
+can confidently review it?
+
+This project explores how software delivery platforms can address
+that problem through automation, isolation, independent verification,
+and human oversight.
+
+## Research Question
+
+> Can we build a software delivery platform that allows AI agents
+> to implement changes independently while keeping security risks,
+> verification costs, and human review workload under control?
+
+We will explore this question through incremental implementation,
+controlled experiments, measurable outcomes, and documented failures.
+
+## Engineering Principles
+
+### 1. Deterministic orchestration
+
+Workflow execution, retry limits, and acceptance criteria are
+controlled by deterministic software.
+
+### 2. Isolated execution
+
+AI agents operate in dedicated environments with explicitly defined
+permissions, network access, and resource limits.
+
+### 3. Independent verification
+
+Agents implementing changes cannot modify the mechanisms responsible
+for approving those changes.
+
+### 4. Evidence-based review
+
+Every automated verification step should produce structured evidence
+that can be inspected by humans and other systems.
+
+### 5. Bounded autonomy
+
+Agent execution is constrained by retry limits, execution time,
+resource budgets, and escalation policies.
+
+### 6. Human accountability
+
+Humans retain responsibility for approving changes and defining
+the boundaries of automation.
+
+### 7. Reproducibility
+
+Each experiment should be reproducible using version-controlled
+configuration, documented prerequisites, and explicit verification
+steps.
+
+## Target Architecture
+
+The following diagram represents the intended architecture.
+Individual components will be introduced and evaluated incrementally.
+
+```mermaid
+flowchart TD
+    A["Task Specification"] --> B["Workflow Orchestrator"]
+    B --> C["Isolated AI Builder"]
+    C --> D["Deterministic Quality Gates"]
+
+    D -->|Pass| E["Proof Artifacts"]
+    D -->|Failure| F{"Retry Budget Available?"}
+
+    F -->|Yes| C
+    F -->|No| G["Human Escalation"]
+
+    E --> H["Independent AI Reviewer"]
+    H --> I["Pull Request"]
+    I --> J["Human Approval"]
+    J --> K["GitOps Deployment"]
+    K --> L["Observability and Feedback"]
+```
+
+## Areas of Exploration
+
+| Area | Focus |
+| --- | --- |
+| Agentic Software Engineering | AI-assisted software development |
+| Harness Engineering | Agent environments, tools, and constraints |
+| Platform Engineering | Reusable infrastructure and developer workflows |
+| Cloud Native Security | Workload isolation and least privilege |
+| Workflow Orchestration | Deterministic execution and bounded retries |
+| Software Supply Chain Security | Artifact integrity and provenance |
+| GitOps | Declarative infrastructure and application delivery |
+| Observability | Runtime behavior, evidence, and operational feedback |
+| Lean Engineering | Work-in-progress limits and failure escalation |
+
+## Technology Landscape
+
+The following technologies are candidates for the platform.
+Their adoption will be evaluated through practical experiments.
+
+| Component | Technologies |
+| --- | --- |
+| Local Kubernetes | kind, Docker |
+| Networking | Cilium, eBPF |
+| Network Observability | Hubble |
+| Infrastructure Management | Helm, Kustomize |
+| GitOps | Argo CD |
+| Workflow Orchestration | Argo Workflows |
+| AI Agent Platform | kagent |
+| Verification Services | Go |
+| Policy Enforcement | Kyverno, OPA |
+| Artifact Integrity | Sigstore, Cosign |
+| Monitoring | Prometheus, Grafana |
+| Progressive Delivery | Argo Rollouts |
+
+## Roadmap
+
+### Phase 1 — Secure Agent Sandbox Foundations
+
+- [ ] Local multi-node Kubernetes cluster
+- [ ] Network observability
+- [ ] Workload isolation
+- [ ] Default-deny network policies
+- [ ] Automated network verification
+- [ ] Controlled failure injection
+
+### Phase 2 — Platform Engineering and GitOps
+
+- [ ] Multi-repository architecture
+- [ ] Declarative infrastructure management
+- [ ] GitOps reconciliation
+- [ ] Service accounts and RBAC
+- [ ] Secrets management
+- [ ] Policy as Code
+
+### Phase 3 — Deterministic Quality Gates
+
+- [ ] Extensible verification services
+- [ ] Contract and integration testing
+- [ ] Structured proof artifacts
+- [ ] Artifact integrity verification
+- [ ] Independent gate execution
+
+### Phase 4 — Agentic Engineering
+
+- [ ] AI agent runtime
+- [ ] Isolated builder environments
+- [ ] Independent reviewer agents
+- [ ] Tool access management
+- [ ] Context isolation
+- [ ] Resource and cost controls
+
+### Phase 5 — Software Factory Orchestration
+
+- [ ] Deterministic workflow templates
+- [ ] Bounded retry mechanisms
+- [ ] Automated pull request creation
+- [ ] Human approval workflows
+- [ ] Work-in-progress limits
+
+### Phase 6 — Delivery and Evaluation
+
+- [ ] Real-world application integration
+- [ ] Progressive delivery
+- [ ] Automated rollback
+- [ ] Delivery performance measurement
+- [ ] Human review workload analysis
+- [ ] Cost and reliability evaluation
+
+## Experimental Methodology
+
+Each experiment follows a consistent structure.
+
+1. Define the problem.
+2. Establish a hypothesis.
+3. Document architectural decisions.
+4. Implement the smallest reproducible solution.
+5. Verify expected behavior.
+6. Introduce controlled failures.
+7. Collect evidence.
+8. Document findings and limitations.
+
+Unexpected outcomes and failed experiments are part of the learning
+process and will be documented alongside successful implementations.
+
+## Engineering Journal
+
+This repository accompanies an ongoing technical publication series.
+
+**Building an Agentic Software Factory**
+
+*From Kubernetes to Autonomous Software Delivery*
+
+The series combines practical tutorials with engineering decisions,
+implementation trade-offs, and lessons learned throughout the project.
+
+Each major milestone will be associated with an identifiable Git
+revision or release to support reproducibility.
+
+## Project Status
+
+**Early-stage engineering lab.**
+
+This initial revision establishes the project vision and research
+objectives. Infrastructure, experiments, and implementation details
+will be published incrementally.
+
+Initial experiments were conducted locally before the repository
+was established. Their implementation will be introduced through
+a structured sequence of commits.
+
+The platform is experimental and is not intended for production use.
+
+## Author
+
+**Łukasz Biel**
+
+Exploring the intersection of AI, software architecture,
+platform engineering, and cloud-native infrastructure.
+[https://www.linkedin.com/in/%C5%82ukasz-biel-54856b93/](https://www.linkedin.com/in/%C5%82ukasz-biel-54856b93/)
