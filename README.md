@@ -131,11 +131,18 @@ Their adoption will be evaluated through practical experiments.
 | Monitoring | Prometheus, Grafana |
 | Progressive Delivery | Argo Rollouts |
 
+## Repository Guide
+
+| Directory | Contents |
+| --- | --- |
+| [clusters](clusters/README.md) | Four-node kind configuration, network settings, and verification commands |
+| [docs/adr](docs/adr/README.md) | Architecture decisions, alternatives, and validation criteria |
+
 ## Roadmap
 
 ### Phase 1 — Secure Agent Sandbox Foundations
 
-- [ ] Local multi-node Kubernetes cluster
+- [x] [Local multi-node Kubernetes cluster](clusters/README.md)
 - [ ] Network observability
 - [ ] Workload isolation
 - [ ] Default-deny network policies
@@ -219,9 +226,11 @@ revision or release to support reproducibility.
 
 **Early-stage engineering lab.**
 
-This initial revision establishes the project vision and research
-objectives. Infrastructure, experiments, and implementation details
-will be published incrementally.
+The repository includes the first three architecture decisions and the
+[local cluster configuration](clusters/kind-config.yaml). The manifest
+disables the default network plugin. A separate Cilium installation
+is required before the nodes can become ready. Full bootstrap instructions
+will follow in a later revision.
 
 Initial experiments were conducted locally before the repository
 was established. Their implementation will be introduced through

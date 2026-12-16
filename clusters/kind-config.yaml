@@ -1,0 +1,29 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+name: ai-factory
+
+networking:
+  # Keep the API endpoint on the local workstation.
+  apiServerAddress: "127.0.0.1"
+  # Cilium supplies Pod networking in a separate bootstrap step.
+  disableDefaultCNI: true
+  # Check both ranges for conflicts with local and VPN routes.
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/16"
+
+nodes:
+  - role: control-plane
+
+  # Worker labels describe intended placement. Pods need scheduling rules to use them.
+  - role: worker
+    labels:
+      workload: platform
+
+  - role: worker
+    labels:
+      workload: applications
+
+  - role: worker
+    labels:
+      workload: factory
