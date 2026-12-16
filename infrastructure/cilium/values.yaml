@@ -1,0 +1,22 @@
+# The kind control plane allocates a Pod CIDR to each node.
+ipam:
+  mode: kubernetes
+
+# Keep Service routing with the existing kube-proxy installation.
+kubeProxyReplacement: false
+
+# Carry cross-node Pod traffic over the Docker network.
+routingMode: tunnel
+tunnelProtocol: vxlan
+
+# The local lab accepts a single operator replica.
+operator:
+  replicas: 1
+
+# Relay aggregates flows for the CLI and the UI across all four nodes.
+hubble:
+  enabled: true
+  relay:
+    enabled: true
+  ui:
+    enabled: true
