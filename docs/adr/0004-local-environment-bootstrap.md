@@ -16,7 +16,7 @@ matters because environment changes in a child process end when it exits.
 
 The existing local prototype loads `versions.env` from `activate.sh`.
 This decision records the activation approach retrospectively and sets
-the direction for provisioning. Neither file ships in this revision.
+the direction for provisioning. Both files shipped after the original decision.
 
 ## Decision Drivers
 
@@ -97,7 +97,7 @@ Check that assumption before claiming support for other runtimes.
 - [x] Bash and Zsh can source the local prototype from outside the repository.
 - [x] Activation selects the project kubeconfig and preserves the working directory.
 - [x] Sourcing twice leaves PATH unchanged after the first activation.
-- [ ] A clean checkout contains all required activation files.
+- [x] A clean checkout contains all required activation files.
 - [ ] A fresh CI process can run the documented bootstrap.
 - [ ] Provisioning rejects an unexpected target before modifying resources.
 - [ ] A second provisioning run preserves an existing lab cluster.

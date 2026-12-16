@@ -131,10 +131,23 @@ Their adoption will be evaluated through practical experiments.
 | Monitoring | Prometheus, Grafana |
 | Progressive Delivery | Argo Rollouts |
 
+## Local preflight
+
+Install Docker, kind, kubectl, Helm and jq. Check the [CLI versions](versions.env)
+and review the [environment guide](docs/environment.md) before sourcing the lab
+in a fresh Bash or Zsh terminal.
+
+```bash
+source ./activate.sh && ./scripts/doctor.sh
+```
+
+The doctor checks local prerequisites without creating a cluster.
+
 ## Repository Guide
 
 | Directory | Contents |
 | --- | --- |
+| [scripts](scripts/doctor.sh) | Local dependency and configuration checks |
 | [clusters](clusters/README.md) | Four-node kind configuration, network settings, and verification commands |
 | [docs/adr](docs/adr/README.md) | Architecture decisions, alternatives, and validation criteria |
 
@@ -226,7 +239,7 @@ revision or release to support reproducibility.
 
 **Early-stage engineering lab.**
 
-The repository includes the first three architecture decisions and the
+The repository includes the architecture decisions, environment setup and the
 [local cluster configuration](clusters/kind-config.yaml). The manifest
 disables the default network plugin. A separate Cilium installation
 is required before the nodes can become ready. Full bootstrap instructions
