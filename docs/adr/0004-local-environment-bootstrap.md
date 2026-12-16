@@ -99,12 +99,15 @@ Check that assumption before claiming support for other runtimes.
 - [x] Sourcing twice leaves PATH unchanged after the first activation.
 - [x] A clean checkout contains all required activation files.
 - [ ] A fresh CI process can run the documented bootstrap.
-- [ ] Provisioning rejects an unexpected target before modifying resources.
+- [x] Provisioning rejects an unexpected target before modifying resources.
 - [ ] A second provisioning run preserves an existing lab cluster.
 
 The first three checks used isolated Bash and Zsh processes on macOS
 with an initial KUBECONFIG of `/dev/null`. They exercised the local
 prototype. They did not create or query a cluster.
+
+The [guard tests](../../tests/bootstrap/guards.sh) exercise argument and
+kubeconfig path checks with stubbed infrastructure commands.
 
 ### Related Experiments
 

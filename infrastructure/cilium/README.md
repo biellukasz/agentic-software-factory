@@ -67,7 +67,7 @@ lab_helm() {
   helm --kubeconfig "$lab_config" --kube-context kind-ai-factory \
     --namespace kube-system "$@"
 }
-lab_helm list --all --filter '^cilium$'
+lab_helm list --filter '^cilium$'
 ```
 
 ### First installation only

@@ -63,6 +63,6 @@ or verify cluster health. Use only a trusted kubeconfig.
 | Docker unavailable | Start the local engine and verify the selected context and socket permissions. |
 | Wrong kubectl version | Place a verified matching executable in `bin/kubectl`, then activate in a fresh shell. |
 | Empty or unexpected kubeconfig | Check the lab file locally. Keep work credentials separate. |
-| Nodes remain NotReady | Review the [cluster networking notes](../clusters/README.md). Cilium setup is a separate step. |
+| Nodes remain NotReady | Review the [cluster networking notes](../clusters/README.md). Check the [bootstrap steps](bootstrap.md). |
 
 See [ADR-0004](adr/0004-local-environment-bootstrap.md) for the bootstrap decision.

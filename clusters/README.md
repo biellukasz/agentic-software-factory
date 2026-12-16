@@ -4,9 +4,9 @@ The [kind manifest](kind-config.yaml) defines one control plane and three worker
 for experiments with scheduling, network isolation, and cross-node traffic.
 The lab uses Docker Desktop on a single workstation.
 
-**Bootstrap status** — This revision includes the topology. It leaves Cilium
-installation to a separate step. On a fresh cluster, expect nodes to report
-`NotReady` until a compatible network plugin initializes.
+[Bootstrap](../docs/bootstrap.md) creates the cluster and installs Cilium.
+On a fresh cluster, expect nodes to report `NotReady` until the network
+plugin initializes.
 
 ## Topology
 

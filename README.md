@@ -142,12 +142,14 @@ source ./activate.sh && ./scripts/doctor.sh
 ```
 
 The doctor checks local prerequisites without creating a cluster.
+Follow the [cluster lifecycle guide](docs/bootstrap.md) to create the lab
+with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 
 ## Repository Guide
 
 | Directory | Contents |
 | --- | --- |
-| [scripts](scripts/doctor.sh) | Local dependency and configuration checks |
+| [scripts](docs/bootstrap.md) | Local preflight, bootstrap, verification and explicit teardown |
 | [clusters](clusters/README.md) | Four-node kind configuration, network settings, and verification commands |
 | [docs/adr](docs/adr/README.md) | Architecture decisions, alternatives, and validation criteria |
 
@@ -240,10 +242,8 @@ revision or release to support reproducibility.
 **Early-stage engineering lab.**
 
 The repository includes the architecture decisions, environment setup and the
-[local cluster configuration](clusters/kind-config.yaml). The manifest
-disables the default network plugin. A separate Cilium installation
-is required before the nodes can become ready. Full bootstrap instructions
-will follow in a later revision.
+[local cluster configuration](clusters/kind-config.yaml). Bootstrap installs Cilium
+and Hubble before checking the four nodes and system workloads.
 
 Initial experiments were conducted locally before the repository
 was established. Their implementation will be introduced through
