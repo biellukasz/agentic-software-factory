@@ -24,6 +24,9 @@ Accepted, proposed, and historical decisions are listed below.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
+| [ADR-0001](0001-local-kubernetes.md) | Use kind for Local Kubernetes Development | Accepted | 2026-12-15 |
+| [ADR-0002](0002-kubernetes-environment-isolation.md) | Isolate Local Kubernetes Configuration | Accepted | 2026-12-15 |
+| [ADR-0003](0003-multi-node-cluster-topology.md) | Adopt a Multi-Node Kubernetes Cluster Topology | Accepted | 2026-12-15 |
 
 ## When to Write an ADR
 
