@@ -28,6 +28,7 @@ Accepted, proposed, and historical decisions are listed below.
 | [ADR-0002](0002-kubernetes-environment-isolation.md) | Isolate Local Kubernetes Configuration | Accepted | 2026-12-15 |
 | [ADR-0003](0003-multi-node-cluster-topology.md) | Adopt a Multi-Node Kubernetes Cluster Topology | Accepted | 2026-12-15 |
 | [ADR-0004](0004-local-environment-bootstrap.md) | Use Shell Scripts for Local Environment Bootstrap | Accepted | 2026-12-16 |
+| [ADR-0005](0005-cilium-and-hubble.md) | Use Cilium and Hubble for Network Isolation and Verification | Accepted | 2026-12-16 |
 
 ## When to Write an ADR
 
