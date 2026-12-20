@@ -1,5 +1,7 @@
 # Agentic Software Factory
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **An open engineering lab exploring how to build, orchestrate,
 secure, and verify AI-powered software delivery systems.**
 
@@ -301,6 +303,25 @@ was established. Their implementation will be introduced through
 a structured sequence of commits.
 
 The platform is experimental and is not intended for production use.
+
+## License
+
+Copyright © 2026 Łukasz Biel.
+
+Unless otherwise indicated, the project's original software and technical
+documentation are licensed under the [Apache License 2.0](LICENSE).
+This includes infrastructure definitions, Kubernetes manifests, scripts,
+agent definitions and verification tools. Łukasz Biel also grants this
+license for his original software and technical documentation in `v0.1.0`.
+
+### Publication content
+
+Łukasz Biel reserves all rights to his original articles, drafts, LinkedIn
+posts and editorial assets under `website/content/`. The Apache License
+does not cover these materials. See the [publication terms](website/content/LICENSE.md)
+for permissions and the exception for project code examples.
+
+Third-party materials remain subject to their own licenses and terms.
 
 ## Author
 
