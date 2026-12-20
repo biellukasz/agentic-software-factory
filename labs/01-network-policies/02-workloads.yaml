@@ -1,0 +1,160 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: mock-builder
+  namespace: factory-builders
+  labels:
+    app: mock-builder
+    role: builder
+
+spec:
+  automountServiceAccountToken: false
+
+  nodeSelector:
+    workload: factory
+
+  containers:
+    - name: builder
+      image: busybox:1.37.0
+
+      command:
+        - sleep
+        - "86400"
+
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi
+
+  restartPolicy: Never
+---
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mock-git
+  namespace: factory-internal
+  labels:
+    app: mock-git
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: mock-git
+
+  template:
+    metadata:
+      labels:
+        app: mock-git
+        role: internal-git
+
+    spec:
+      automountServiceAccountToken: false
+
+      nodeSelector:
+        workload: applications
+
+      containers:
+        - name: nginx
+          image: nginx:1.28-alpine
+
+          ports:
+            - name: http
+              containerPort: 80
+
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: mock-git
+  namespace: factory-internal
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: mock-git
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mock-reviewer
+  namespace: factory-reviewers
+  labels:
+    app: mock-reviewer
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: mock-reviewer
+
+  template:
+    metadata:
+      labels:
+        app: mock-reviewer
+        role: reviewer
+
+    spec:
+      automountServiceAccountToken: false
+
+      nodeSelector:
+        workload: platform
+
+      containers:
+        - name: nginx
+          image: nginx:1.28-alpine
+
+          ports:
+            - name: http
+              containerPort: 80
+
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: mock-reviewer
+  namespace: factory-reviewers
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: mock-reviewer
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 80

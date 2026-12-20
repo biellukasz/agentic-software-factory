@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: factory-builders
+  labels:
+    environment: lab
+    component: builders
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: factory-reviewers
+  labels:
+    environment: lab
+    component: reviewers
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: factory-internal
+  labels:
+    environment: lab
+    component: internal

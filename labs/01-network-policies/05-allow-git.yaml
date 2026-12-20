@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-git
+  namespace: factory-builders
+
+spec:
+  podSelector: {}
+
+  policyTypes:
+    - Egress
+
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: factory-internal
+          podSelector:
+            matchLabels:
+              app: mock-git
+
+      ports:
+        - protocol: TCP
+          port: 80
