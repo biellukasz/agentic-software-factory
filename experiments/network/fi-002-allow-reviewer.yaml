@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fi-002-allow-reviewer
+  namespace: factory-builders
+  labels:
+    experiment: fi-002
+    purpose: failure-injection
+
+spec:
+  podSelector:
+    matchLabels:
+      app: mock-builder
+
+  policyTypes:
+    - Egress
+
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: factory-reviewers
+          podSelector:
+            matchLabels:
+              app: mock-reviewer
+
+      ports:
+        - protocol: TCP
+          port: 80
