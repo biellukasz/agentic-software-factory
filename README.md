@@ -131,7 +131,7 @@ Their adoption will be evaluated through practical experiments.
 | Monitoring | Prometheus, Grafana |
 | Progressive Delivery | Argo Rollouts |
 
-## Local preflight
+## v0.1.0 — Local Kubernetes Foundations
 
 Install Docker, kind, kubectl, Helm and jq. Check the [CLI versions](versions.env)
 and review the [environment guide](docs/environment.md) before sourcing the lab
@@ -142,6 +142,16 @@ source ./activate.sh && ./scripts/doctor.sh
 ```
 
 The doctor checks local prerequisites without creating a cluster.
+Install the Hubble CLI to run the [network lab](labs/01-network-policies/README.md).
+After activation, run the following from the repository root.
+
+```bash
+./scripts/bootstrap.sh &&
+  ./scripts/restore-lab.sh &&
+  ./tests/network/test-isolation.sh
+```
+
+Read the [release notes](CHANGELOG.md) for verification results and limitations.
 Follow the [cluster lifecycle guide](docs/bootstrap.md) to create the lab
 with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 
@@ -150,6 +160,8 @@ with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 | Directory | Contents |
 | --- | --- |
 | [scripts](docs/bootstrap.md) | Local preflight, bootstrap, verification and explicit teardown |
+| [network lab](labs/01-network-policies/README.md) | Restore mock workloads and verify egress policies |
+| [experiments](experiments/network/README.md) | Failure injection results and rollback |
 | [clusters](clusters/README.md) | Four-node kind configuration, network settings, and verification commands |
 | [docs/adr](docs/adr/README.md) | Architecture decisions, alternatives, and validation criteria |
 
@@ -158,11 +170,11 @@ with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 ### Phase 1 — Secure Agent Sandbox Foundations
 
 - [x] [Local multi-node Kubernetes cluster](clusters/README.md)
-- [ ] Network observability
-- [ ] Workload isolation
-- [ ] Default-deny network policies
-- [ ] Automated network verification
-- [ ] Controlled failure injection
+- [x] Network observability
+- [x] Network isolation for mock workloads
+- [x] Default-deny network policies
+- [x] Automated network verification
+- [x] Controlled failure injection
 
 ### Phase 2 — Platform Engineering and GitOps
 
