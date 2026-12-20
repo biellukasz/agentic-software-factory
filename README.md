@@ -155,6 +155,45 @@ Read the [release notes](CHANGELOG.md) for verification results and limitations.
 Follow the [cluster lifecycle guide](docs/bootstrap.md) to create the lab
 with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 
+## Repository Structure
+
+One Git tag identifies the code, configuration and lab instructions for
+each milestone. [ADR-0006](docs/adr/0006-monorepo-architecture.md) explains
+why the project uses a monorepo and when to revisit that choice.
+
+| Directory | Responsibility |
+| --- | --- |
+| `clusters/` | Local kind cluster configuration |
+| `infrastructure/` | Platform components, starting with Cilium and Hubble |
+| `scripts/` | Environment checks and cluster lifecycle |
+| `labs/` | Exercises and mock workloads |
+| `experiments/` | Failure injection and recovery procedures |
+| `tests/` | Automated bootstrap and network checks |
+| `docs/` | Architecture decisions and operating guides |
+| `gitops/` | Desired state for each environment |
+| `agents/` | Builder, reviewer and supervisor definitions |
+| `workflows/` | Execution order, retries and escalation |
+| `gates/` | Independent verification of proposed changes |
+| `policies/` | Security and governance rules |
+| `examples/` | Sample application for agent tasks |
+| `tools/` | Supporting development tools |
+| `website/` | Material for the release journal |
+
+Directories containing only `.gitkeep` reserve space for planned work.
+
+## Security Model
+
+The [network lab](labs/01-network-policies/README.md) restricts outgoing
+traffic from a mock builder. Hubble provides evidence when Cilium blocks
+a request to the reviewer. The lab permits DNS queries to CoreDNS and
+the kind nodes share a kernel. Keep untrusted workloads out of this lab.
+
+Directory names confer no permissions. Before running agent submissions,
+the platform will need restricted credentials, isolated execution and
+independent checks from a trusted revision. A builder authorized to edit
+the sample application must have its change rejected before tests run
+if it also edits the gate that evaluates it.
+
 ## Repository Guide
 
 | Directory | Contents |
@@ -178,7 +217,7 @@ with `./scripts/bootstrap.sh` or check it with `./scripts/verify.sh`.
 
 ### Phase 2 — Platform Engineering and GitOps
 
-- [ ] Multi-repository architecture
+- [x] [Monorepo architecture and component boundaries](docs/adr/0006-monorepo-architecture.md)
 - [ ] Declarative infrastructure management
 - [ ] GitOps reconciliation
 - [ ] Service accounts and RBAC
