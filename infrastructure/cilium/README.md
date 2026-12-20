@@ -77,7 +77,7 @@ release is absent and the cluster has no other CNI. A failed listing
 is a reason to stop and check the lab configuration.
 
 ```bash
-lab_helm install cilium "$chart" -f "$values" --wait --timeout 5m
+lab_helm install cilium "$chart" -f "$values" --wait --timeout 10m
 ```
 
 ### Verify an existing installation

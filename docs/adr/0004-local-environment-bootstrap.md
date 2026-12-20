@@ -100,7 +100,7 @@ Check that assumption before claiming support for other runtimes.
 - [x] A clean checkout contains all required activation files.
 - [ ] A fresh CI process can run the documented bootstrap.
 - [x] Provisioning rejects an unexpected target before modifying resources.
-- [ ] A second provisioning run preserves an existing lab cluster.
+- [x] A second provisioning run preserves an existing lab cluster.
 
 The first three checks used isolated Bash and Zsh processes on macOS
 with an initial KUBECONFIG of `/dev/null`. They exercised the local

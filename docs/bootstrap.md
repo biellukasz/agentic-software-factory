@@ -28,12 +28,17 @@ the registries used by the chart. Version pins come from [versions.env](../versi
 | Other release state or version | Stop. Inspect Helm history and plan recovery or an explicit upgrade. |
 
 Use this workflow only with the supplied kind topology and no competing CNI.
-The API server starts before Pod networking. Waiting for all nodes to become
+The first install pulls the pinned Cilium archive with a temporary Helm cache.
+It does not depend on a pre-existing repository index. The chart installation
+has a ten-minute timeout. The API server starts before Pod networking. Waiting for all nodes to become
 ready before installing Cilium would block first creation. Failed setup retains
 resources for diagnosis. Run one lifecycle operation at a time.
 
 Bootstrap does not reconcile edited Helm values on an existing release.
 Review changes separately before applying an upgrade.
+
+Bootstrap only prepares the platform. Run the separate
+[lab restore and gate](../labs/01-network-policies/README.md) for the mock workloads.
 
 ## Verify without provisioning
 
