@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: factory
+  namespace: argocd
+
+spec:
+  description: Agentic Software Factory workloads and network policies
+  sourceRepos:
+    - https://github.com/biellukasz/agentic-software-factory.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: factory-builders
+
+    - server: https://kubernetes.default.svc
+      namespace: factory-reviewers
+
+    - server: https://kubernetes.default.svc
+      namespace: factory-internal
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+
+    - group: ""
+      kind: Service
+
+    - group: ""
+      kind: Pod
+
+    - group: networking.k8s.io
+      kind: NetworkPolicy
