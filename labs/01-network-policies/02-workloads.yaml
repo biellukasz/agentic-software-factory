@@ -15,6 +15,7 @@ spec:
         app: mock-builder
         role: builder
         workload-kind: deployment
+    spec:
       automountServiceAccountToken: false
 
       nodeSelector:
@@ -26,7 +27,7 @@ spec:
 
           command:
             - sleep
-            - "infinity"
+            - "86400"
 
           resources:
             requests:
