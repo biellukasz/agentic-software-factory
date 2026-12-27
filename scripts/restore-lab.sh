@@ -17,4 +17,4 @@ lab_kubectl -n factory-builders get networkpolicy -o json |
 lab_kubectl apply -f "$dir/02-workloads.yaml"
 lab_kubectl -n factory-internal rollout status deployment/mock-git --timeout=180s --request-timeout=200s
 lab_kubectl -n factory-reviewers rollout status deployment/mock-reviewer --timeout=180s --request-timeout=200s
-lab_kubectl -n factory-builders wait --for=condition=Ready pod/mock-builder --timeout=180s --request-timeout=200s
+lab_kubectl -n factory-builders rollout status deployment/mock-builder --timeout=180s --request-timeout=200s

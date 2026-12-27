@@ -1,7 +1,7 @@
 # Network isolation lab
 
 Can a builder reach internal Git while being unable to contact a reviewer?
-Two nginx Services stand in for Git and the reviewer. A BusyBox Pod on
+Two nginx Services stand in for Git and the reviewer. A single-replica BusyBox Deployment on
 the factory worker acts as the builder. The test exercises DNS and HTTP,
 not repository authorization, code generation or a production sandbox.
 
@@ -41,15 +41,10 @@ Stop on any nonzero exit. A timeout alone cannot prove isolation.
 
 ## Recovery limits
 
-The standalone mock builder sleeps for 24 hours with restart policy Never.
-If it has completed or failed, inspect it first. To replace only that
-disposable Pod, run the following in an activated lab terminal.
-
-```bash
-kubectl --kubeconfig "$FACTORY_HOME/kubeconfigs/local.yaml" --context kind-ai-factory \
-  -n factory-builders delete pod mock-builder &&
-  ./scripts/restore-lab.sh
-```
+The mock builder runs as a single-replica Deployment. The isolation gate
+selects its ready Pod by label. The Deployment replaces failed Pods.
+When Argo CD owns the lab workloads, use its sync workflow to apply
+changes. Use the restore script for the standalone lab.
 
 The DNS exception permits queries to CoreDNS. It does not restrict domain
 names. See [ADR-0005](../../docs/adr/0005-cilium-and-hubble.md) for additional

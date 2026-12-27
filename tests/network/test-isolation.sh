@@ -4,7 +4,7 @@ set -euo pipefail
 
 readonly CONTEXT="kind-ai-factory"
 readonly NAMESPACE="factory-builders"
-readonly POD="mock-builder"
+readonly BUILDER_SELECTOR="app=mock-builder,workload-kind=deployment"
 
 readonly GIT_HOST="mock-git.factory-internal.svc.cluster.local"
 readonly REVIEWER_HOST="mock-reviewer.factory-reviewers.svc.cluster.local"
@@ -53,16 +53,20 @@ check_hubble() {
 check_builder() {
     echo "Checking builder..."
 
-    lab_kubectl wait \
-        --for=condition=Ready \
-        "pod/$POD" \
-        -n "$NAMESPACE" \
-        --timeout=10s || {
-            echo "ERROR: Builder is not ready"
-            exit 2
-        }
-
-    echo "Builder OK"
+    if ! POD=$(
+        lab_kubectl get pods -n "$NAMESPACE" -l "$BUILDER_SELECTOR" -o json |
+            jq -er '
+                [.items[]
+                 | select(.metadata.deletionTimestamp == null and .status.phase == "Running")
+                 | select(any(.status.conditions[]?; .type == "Ready" and .status == "True"))
+                 | .metadata.name]
+                | if length == 1 then .[0] else empty end
+            '
+    ); then
+        stop "Expected exactly one ready builder Pod ($BUILDER_SELECTOR)"
+    fi
+    readonly POD
+    echo "Builder OK: $POD"
 }
 
 check_service_endpoints() {
