@@ -1,0 +1,60 @@
+# Argo CD configuration for the local Agentic Software Factory.
+# Single-instance deployment for development and education.
+
+global:
+  nodeSelector:
+    kubernetes.io/os: linux
+    workload: platform
+
+# External identity providers are outside the current milestone.
+dex:
+  enabled: false
+
+# Notifications will be introduced in a later milestone.
+notifications:
+  enabled: false
+
+# Standalone Redis is sufficient for the local laboratory.
+redis-ha:
+  enabled: false
+
+redis:
+  enabled: true
+
+# Keep the API server accessible inside the cluster.
+server:
+  replicas: 1
+
+  service:
+    type: ClusterIP
+
+  ingress:
+    enabled: false
+
+# Git repository access and manifest generation.
+repoServer:
+  replicas: 1
+
+# Declarative application reconciliation.
+controller:
+  replicas: 1
+
+# Keep ApplicationSet available for future experiments.
+applicationSet:
+  replicas: 1
+
+
+# Argo CD configuration and access control.
+configs:
+  cm:
+    # Local read-only account for GitOps verification.
+    accounts.factory-reader: login
+
+  rbac:
+    # No implicit permissions for authenticated users.
+    policy.default: ""
+
+    # Project-scoped read-only access.
+    policy.csv: |
+      p, factory-reader, applications, get, factory/*, allow
+      p, factory-reader, projects, get, factory, allow
