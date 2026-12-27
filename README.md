@@ -208,57 +208,16 @@ if it also edits the gate that evaluates it.
 
 ## Roadmap
 
-### Phase 1 — Secure Agent Sandbox Foundations
+The [release plan and current checkpoint](ROADMAP.md) track two layers.
 
-- [x] [Local multi-node Kubernetes cluster](clusters/README.md)
-- [x] Network observability
-- [x] Network isolation for mock workloads
-- [x] Default-deny network policies
-- [x] Automated network verification
-- [x] Controlled failure injection
+- **Agent platform** — GitOps, isolated workspaces, model and tool access,
+  and observability. The first runtime candidate is kagent with Agent Substrate.
+- **Software factory** — bounded implementation tasks, independent checks,
+  proof artifacts, human review and controlled delivery.
 
-### Phase 2 — Platform Engineering and GitOps
-
-- [x] [Monorepo architecture and component boundaries](docs/adr/0006-monorepo-architecture.md)
-- [ ] Declarative infrastructure management
-- [ ] GitOps reconciliation
-- [ ] Service accounts and RBAC
-- [ ] Secrets management
-- [ ] Policy as Code
-
-### Phase 3 — Deterministic Quality Gates
-
-- [ ] Extensible verification services
-- [ ] Contract and integration testing
-- [ ] Structured proof artifacts
-- [ ] Artifact integrity verification
-- [ ] Independent gate execution
-
-### Phase 4 — Agentic Engineering
-
-- [ ] AI agent runtime
-- [ ] Isolated builder environments
-- [ ] Independent reviewer agents
-- [ ] Tool access management
-- [ ] Context isolation
-- [ ] Resource and cost controls
-
-### Phase 5 — Software Factory Orchestration
-
-- [ ] Deterministic workflow templates
-- [ ] Bounded retry mechanisms
-- [ ] Automated pull request creation
-- [ ] Human approval workflows
-- [ ] Work-in-progress limits
-
-### Phase 6 — Delivery and Evaluation
-
-- [ ] Real-world application integration
-- [ ] Progressive delivery
-- [ ] Automated rollback
-- [ ] Delivery performance measurement
-- [ ] Human review workload analysis
-- [ ] Cost and reliability evaluation
+The current milestone is **v0.2.0 — GitOps Foundation**. Start at
+[ASF-019](ROADMAP.md#resume-here--asf-019) to inventory the lab and decide
+where bootstrap ends and continuous reconciliation begins.
 
 ## Experimental Methodology
 
@@ -278,11 +237,11 @@ process and will be documented alongside successful implementations.
 
 ## Engineering Journal
 
-This repository accompanies an ongoing technical publication series.
+The planned series will revisit one release per article after the factory is complete.
 
-**Building an Agentic Software Factory**
+**Building an Agentic Software Factory on Kubernetes**
 
-*From Kubernetes to Autonomous Software Delivery*
+*From Enterprise Agent Platform to Verified Software Delivery*
 
 The series combines practical tutorials with engineering decisions,
 implementation trade-offs, and lessons learned throughout the project.
