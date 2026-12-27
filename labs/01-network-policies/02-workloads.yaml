@@ -1,36 +1,42 @@
-apiVersion: v1
-kind: Pod
-
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: mock-builder
   namespace: factory-builders
-  labels:
-    app: mock-builder
-    role: builder
-
 spec:
-  automountServiceAccountToken: false
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-builder
+      workload-kind: deployment
+  template:
+    metadata:
+      labels:
+        app: mock-builder
+        role: builder
+        workload-kind: deployment
+    spec:
+      automountServiceAccountToken: false
 
-  nodeSelector:
-    workload: factory
+      nodeSelector:
+        workload: factory
 
-  containers:
-    - name: builder
-      image: busybox:1.37.0
+      containers:
+        - name: builder
+          image: busybox:1.37.0
 
-      command:
-        - sleep
-        - "86400"
+          command:
+            - sleep
+            - "86400"
 
-      resources:
-        requests:
-          cpu: 10m
-          memory: 16Mi
-        limits:
-          cpu: 100m
-          memory: 64Mi
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
 
-  restartPolicy: Never
 ---
 apiVersion: apps/v1
 kind: Deployment
