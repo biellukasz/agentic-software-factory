@@ -26,9 +26,11 @@ Draft PR that adds only `docs/specs/issue-<number>.md`. The design is modelled o
      the `Open questions` section.
   4. `cleanup-agent` (Pipeline `finally`) — deletes the ephemeral Agent.
 
-All manifests are synced by Argo CD Application `factory-automation` (created by
-`factory-root`) from `infrastructure/automation`. The `github-app` Secret is the only
-object not stored in Git.
+All runtime manifests are synced by Argo CD Application `factory-automation` (created by
+`factory-root`) from `infrastructure/automation`. The kagent `AgentTemplate spec-writer`
+and the manual `Agent spec-writer` live in `infrastructure/kagent/` and are synced by
+Application `kagent-spec-writer`. The `github-app` Secret is the only object not stored
+in Git.
 
 ## Prerequisites (manual, one-off)
 

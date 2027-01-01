@@ -24,7 +24,7 @@ def check(condition, message)
 end
 
 root = ARGV[0]
-template = load_yaml(File.join(root, "infrastructure/automation/spec-writer-agenttemplate.yaml"))
+template = load_yaml(File.join(root, "infrastructure/kagent/spec-writer-agenttemplate.yaml"))
 check(template["kind"] == "AgentTemplate", "template kind")
 check(template.dig("metadata", "name") == "spec-writer", "template name")
 check(template.dig("metadata", "namespace") == "kagent", "template namespace")
@@ -52,9 +52,10 @@ base = File.join(root, "infrastructure/automation")
 kustomization = load_yaml(File.join(base, "kustomization.yaml"))
 check(kustomization["kind"] == "Kustomization", "kustomization kind")
 resources = kustomization["resources"] || []
-%w[namespace.yaml rbac.yaml cronjob-scan.yaml pipeline-ai-spec.yaml spec-writer-agenttemplate.yaml].each do |r|
+%w[namespace.yaml rbac.yaml cronjob-scan.yaml pipeline-ai-spec.yaml].each do |r|
   check(resources.include?(r), "kustomization resources include #{r}")
 end
+check(!resources.include?("spec-writer-agenttemplate.yaml"), "AgentTemplate lives in infrastructure/kagent, not automation kustomization")
 gen = (kustomization["configMapGenerator"] || []).find { |g| g["name"] == "ai-spec-scripts" }
 check(!gen.nil?, "kustomization configMapGenerator ai-spec-scripts")
 expected_scripts = %w[gh-app-token.sh scan-issues.sh prepare-agent.sh draft-spec.sh publish-spec.sh cleanup-agent.sh]
@@ -63,7 +64,7 @@ check(listed == expected_scripts.sort, "configMapGenerator script list: #{listed
 gen["files"].each { |f| check(File.file?(File.join(base, f)), "script exists: #{f}") }
 check(kustomization.dig("generatorOptions", "disableNameSuffixHash") == true, "disableNameSuffixHash")
 
-docs = %w[namespace.yaml rbac.yaml cronjob-scan.yaml pipeline-ai-spec.yaml spec-writer-agenttemplate.yaml]
+docs = %w[namespace.yaml rbac.yaml cronjob-scan.yaml pipeline-ai-spec.yaml]
   .flat_map { |f| load_docs(File.join(base, f)) }
 namespace = docs.find { |d| d["kind"] == "Namespace" && d.dig("metadata", "name") == "factory-automation" }
 check(!namespace.nil?, "Namespace factory-automation")
@@ -175,7 +176,7 @@ dest_namespaces = (project.dig("spec", "destinations") || []).map { |d| d["names
 check(dest_namespaces.sort == %w[factory-automation kagent], "AppProject destinations #{dest_namespaces.inspect}")
 check((project.dig("spec", "clusterResourceWhitelist") || []).any? { |r| r["group"] == "" && r["kind"] == "Namespace" }, "AppProject Namespace whitelist")
 ns_kinds = (project.dig("spec", "namespaceResourceWhitelist") || []).map { |r| r["kind"] }
-%w[ConfigMap ServiceAccount Role RoleBinding CronJob Pipeline AgentTemplate].each do |kind|
+%w[ConfigMap ServiceAccount Role RoleBinding CronJob Pipeline AgentTemplate Agent].each do |kind|
   check(ns_kinds.include?(kind), "AppProject namespace whitelist #{kind}")
 end
 
@@ -186,6 +187,17 @@ check(app.dig("spec", "source", "path") == "infrastructure/automation", "Applica
 check(app.dig("spec", "destination", "namespace") == "factory-automation", "Application destination")
 check(app.dig("spec", "syncPolicy", "automated", "prune") == true, "Application automated prune")
 check(app.dig("spec", "syncPolicy", "automated", "selfHeal") == true, "Application automated selfHeal")
+
+kagent_app = load_yaml(File.join(root, "gitops/applications/kagent-spec-writer.yaml"))
+check(kagent_app["kind"] == "Application" && kagent_app.dig("metadata", "name") == "kagent-spec-writer", "Application kagent-spec-writer")
+check(kagent_app.dig("spec", "project") == "factory-automation", "kagent-spec-writer project")
+check(kagent_app.dig("spec", "source", "path") == "infrastructure/kagent", "kagent-spec-writer path")
+kagent_include = kagent_app.dig("spec", "source", "directory", "include").to_s
+check(kagent_include.include?("spec-writer-agenttemplate.yaml"), "kagent-spec-writer includes template")
+check(kagent_include.include?("spec-writer.yaml"), "kagent-spec-writer includes agent")
+check(kagent_app.dig("spec", "destination", "namespace") == "kagent", "kagent-spec-writer destination")
+check(kagent_app.dig("spec", "syncPolicy", "automated", "prune") == true, "kagent-spec-writer automated prune")
+check(kagent_app.dig("spec", "syncPolicy", "automated", "selfHeal") == true, "kagent-spec-writer automated selfHeal")
 
 bootstrap = File.read(File.join(root, "scripts/bootstrap-gitops.sh"))
 check(bootstrap.include?("gitops/projects/factory-automation.yaml"), "bootstrap-gitops applies factory-automation project")

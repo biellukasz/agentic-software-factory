@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kagent-spec-writer
+  namespace: argocd
+spec:
+  project: factory-automation
+  source:
+    repoURL: https://github.com/biellukasz/agentic-software-factory.git
+    targetRevision: main
+    path: infrastructure/kagent
+    directory:
+      recurse: false
+      include: '{spec-writer-agenttemplate.yaml,spec-writer.yaml}'
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kagent
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true

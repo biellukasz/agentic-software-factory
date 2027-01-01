@@ -30,3 +30,5 @@ spec:
       kind: Pipeline
     - group: api.kagent.dev
       kind: AgentTemplate
+    - group: api.kagent.dev
+      kind: Agent
