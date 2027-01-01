@@ -36,7 +36,20 @@ spec:
       name: config.webhook.pipeline.tekton.dev
       jqPathExpressions:
         - .webhooks[]?.clientConfig.caBundle
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      jqPathExpressions:
+        - .spec.names.listKind
+        - .spec.preserveUnknownFields
+        - .spec.conversion.webhook.clientConfig.caBundle
+        - .spec.conversion.webhook.clientConfig.service.path
+        - .spec.conversion.webhook.clientConfig.service.port
+        - .spec.versions[]?.subresources.status
   syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
+      - CreateNamespace=true
       - RespectIgnoreDifferences=true
       - FailOnSharedResource=true
