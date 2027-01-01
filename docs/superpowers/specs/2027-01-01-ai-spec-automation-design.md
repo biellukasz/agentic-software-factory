@@ -10,9 +10,12 @@ The local kind cluster stays egress-only to GitHub (no inbound webhook endpoint)
 "factory as code": manifests live in this repository and Argo CD reconciles them. The
 only non-Git state is the GitHub App Secret.
 
-This follows the `piomin/ai-software-factory` pattern for label-driven scans: a small
-Kubernetes CronJob makes the decision and creates a Tekton PipelineRun; all real work
-(agent interaction, validation, publishing) runs as Tekton Tasks.
+This design is modelled on [`piomin/ai-software-factory`](https://github.com/piomin/ai-software-factory).
+We reuse its label-driven scan pattern: a small Kubernetes CronJob makes the decision
+and creates a Tekton PipelineRun; all real work (agent interaction, validation,
+publishing) runs as Tekton Tasks. We adapt that pattern to the local kind cluster
+(egress-only GitHub access, existing kagent `spec-writer`, spec-only Draft PR). See the
+Approaches section for the alternatives considered.
 
 ## Goals
 
@@ -61,9 +64,11 @@ Kubernetes CronJob makes the decision and creates a Tekton PipelineRun; all real
 
 1. **Tekton Triggers + GitHub webhook / CronTrigger** — webhook needs a public endpoint
    (rejected, local kind is egress-only); a Triggers cron type does not exist.
-2. **CronJob scan → Tekton PipelineRun** (chosen, same pattern as piomin) — one-minute
-   CronJob does only GitHub/Kubernetes lookups and creates a PipelineRun; the Tekton
-   Pipeline does everything else. Works egress-only, simple RBAC, everything in Git.
+2. **CronJob scan → Tekton PipelineRun** (chosen; modelled on
+   [`piomin/ai-software-factory`](https://github.com/piomin/ai-software-factory),
+   `tekton/cronjob-requirements-scan.yaml`) — one-minute CronJob does only
+   GitHub/Kubernetes lookups and creates a PipelineRun; the Tekton Pipeline does
+   everything else. Works egress-only, simple RBAC, everything in Git.
 3. **External cron on the host creating PipelineRuns** — rejected: work leaves the kind
    cluster and needs host-to-cluster API access.
 
