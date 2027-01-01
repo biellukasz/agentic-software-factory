@@ -24,7 +24,8 @@ for project in bootstrap factory tekton-platform metrics-server; do
   "${kubectl_lab[@]}" diff -f "gitops/projects/$project.yaml"
 done
 
+# Argo CD normalises defaulted fields in the root Application, so check its
+# existence rather than diffing the manifest.
 "${kubectl_lab[@]}" get application factory-root
-"${kubectl_lab[@]}" diff -f gitops/bootstrap/root-application.yaml
 
-printf 'Argo CD workloads are ready and the AppProjects and root Application match Git configuration.\n'
+printf 'Argo CD workloads are ready and the AppProjects match Git configuration.\n'
