@@ -25,8 +25,8 @@ fi
 # Real RSA key for JWT verification.
 openssl genrsa -out "$TMPDIR_TEST/key.pem" 2048 2>/dev/null
 export GITHUB_APP_PRIVATE_KEY="$(cat "$TMPDIR_TEST/key.pem")"
-export GITHUB_APP_ID=1234
-export GITHUB_APP_INSTALLATION_ID=4242
+export GITHUB_APP_ID=$'1234\n'
+export GITHUB_APP_INSTALLATION_ID=$'4242\n'
 export GITHUB_API_URL="http://gh.example"
 
 write_stub curl <<'EOF'

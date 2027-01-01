@@ -11,13 +11,20 @@ for file in app-id installation-id private-key.pem; do
   fi
 done
 
+app_id="$(tr -d '[:space:]' < "$github_app_dir/app-id")"
+installation_id="$(tr -d '[:space:]' < "$github_app_dir/installation-id")"
+if [[ -z "$app_id" || -z "$installation_id" ]]; then
+  echo "GitHub App id files must not be empty: $github_app_dir" >&2
+  exit 2
+fi
+
 kubeconfig="$repo_root/kubeconfigs/local.yaml"
 context="kind-ai-factory"
 
 kubectl --kubeconfig "$kubeconfig" --context "$context" \
   --namespace factory-automation create secret generic github-app \
-  --from-file=app-id="$github_app_dir/app-id" \
-  --from-file=installation-id="$github_app_dir/installation-id" \
+  --from-literal=app-id="$app_id" \
+  --from-literal=installation-id="$installation_id" \
   --from-file=private-key.pem="$github_app_dir/private-key.pem" \
   --dry-run=client -o yaml |
   kubectl --kubeconfig "$kubeconfig" --context "$context" apply -f -

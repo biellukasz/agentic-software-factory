@@ -6,6 +6,8 @@ set -euo pipefail
 : "${GITHUB_APP_PRIVATE_KEY:?GITHUB_APP_PRIVATE_KEY is required}"
 
 GITHUB_API_URL="${GITHUB_API_URL:-https://api.github.com}"
+GITHUB_APP_ID="$(printf '%s' "$GITHUB_APP_ID" | tr -d '[:space:]')"
+GITHUB_APP_INSTALLATION_ID="$(printf '%s' "$GITHUB_APP_INSTALLATION_ID" | tr -d '[:space:]')"
 
 b64url() {
   openssl base64 -A | tr '+/' '-_' | tr -d '='
