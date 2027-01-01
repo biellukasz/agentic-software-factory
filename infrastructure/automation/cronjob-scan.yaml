@@ -56,6 +56,10 @@ spec:
                   value: factory-automation
                 - name: MAX_RESTARTS
                   value: "3"
+                - name: SA_TOKEN_PATH
+                  value: /var/run/secrets/kubernetes.io/serviceaccount/token
+                - name: SA_CA_PATH
+                  value: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
               volumeMounts:
                 - name: scripts
                   mountPath: /scripts

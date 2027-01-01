@@ -96,6 +96,8 @@ check(env_by_name["REPO_FULL_NAME"]["value"] == "biellukasz/factory-payment-demo
 check(env_by_name["LABEL"]["value"] == "ai-spec", "CronJob label env")
 check(env_by_name["BASE_BRANCH"]["value"] == "main", "CronJob base branch env")
 check(env_by_name["MAX_RESTARTS"]["value"].to_s == "3", "CronJob max restarts env")
+check(env_by_name["SA_TOKEN_PATH"]["value"] == "/var/run/secrets/kubernetes.io/serviceaccount/token", "CronJob SA token path env")
+check(env_by_name["SA_CA_PATH"]["value"] == "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt", "CronJob SA CA path env")
 check((pod["volumes"] || []).any? { |v| v.dig("configMap", "name") == "ai-spec-scripts" }, "CronJob scripts configMap volume")
 check((container["volumeMounts"] || []).any? { |m| m["name"] == "scripts" && m["mountPath"] == "/scripts" }, "CronJob scripts mount")
 
