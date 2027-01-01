@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: factory-automation
+  namespace: argocd
+spec:
+  project: factory-automation
+  source:
+    repoURL: https://github.com/biellukasz/agentic-software-factory.git
+    targetRevision: main
+    path: infrastructure/automation
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: factory-automation
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true

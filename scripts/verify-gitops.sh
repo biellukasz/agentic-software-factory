@@ -19,7 +19,7 @@ done
 
 # kubectl diff also succeeds when a missing resource would be created only
 # in dry-run output with a nonzero exit code. Check existence explicitly.
-for project in bootstrap factory tekton-platform metrics-server; do
+for project in bootstrap factory tekton-platform metrics-server factory-automation; do
   "${kubectl_lab[@]}" get appproject "$project"
   "${kubectl_lab[@]}" diff -f "gitops/projects/$project.yaml"
 done

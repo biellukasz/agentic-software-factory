@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: factory-automation
+  namespace: argocd
+spec:
+  description: Manage the ai-spec automation (CronJob, Pipeline, RBAC) and spec-writer template
+  sourceRepos:
+    - https://github.com/biellukasz/agentic-software-factory.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: factory-automation
+    - server: https://kubernetes.default.svc
+      namespace: kagent
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: ServiceAccount
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+    - group: batch
+      kind: CronJob
+    - group: tekton.dev
+      kind: Pipeline
+    - group: api.kagent.dev
+      kind: AgentTemplate

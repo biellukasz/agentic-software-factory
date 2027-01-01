@@ -1,0 +1,246 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: ai-spec
+  namespace: factory-automation
+spec:
+  description: Draft a specification from an ai-spec GitHub Issue and open one Draft PR.
+  params:
+    - name: repo-full-name
+      type: string
+    - name: base-branch
+      type: string
+    - name: base-sha
+      type: string
+    - name: issue-number
+      type: string
+    - name: issue-title
+      type: string
+    - name: issue-body
+      type: string
+  workspaces:
+    - name: work
+  tasks:
+    - name: prepare-agent
+      workspaces:
+        - name: work
+          workspace: work
+      params:
+        - name: repo-full-name
+          value: $(params.repo-full-name)
+        - name: base-sha
+          value: $(params.base-sha)
+        - name: issue-number
+          value: $(params.issue-number)
+      taskSpec:
+        params:
+          - name: repo-full-name
+            type: string
+          - name: base-sha
+            type: string
+          - name: issue-number
+            type: string
+        workspaces:
+          - name: work
+            mountPath: /workspace
+        volumes:
+          - name: scripts
+            configMap:
+              name: ai-spec-scripts
+              defaultMode: 0755
+        steps:
+          - name: prepare-agent
+            image: alpine:3.22
+            workingDir: /workspace
+            volumeMounts:
+              - name: scripts
+                mountPath: /scripts
+                readOnly: true
+            env:
+              - name: AGENT_NAME
+                value: ai-spec-$(params.issue-number)
+              - name: REPO_URL
+                value: https://github.com/$(params.repo-full-name).git
+              - name: BASE_SHA
+                value: $(params.base-sha)
+              - name: KAGENT_NAMESPACE
+                value: kagent
+              - name: AGENT_TEMPLATE
+                value: spec-writer
+              - name: KUBE_API
+                value: https://kubernetes.default.svc
+              - name: SA_TOKEN_PATH
+                value: /var/run/secrets/kubernetes.io/serviceaccount/token
+              - name: SA_CA_PATH
+                value: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+              - name: READY_TIMEOUT_SECONDS
+                value: "180"
+              - name: POLL_SECONDS
+                value: "5"
+            command: ["/bin/sh", "-c"]
+            args:
+              - "apk add --no-cache bash curl jq ca-certificates >/dev/null && exec bash /scripts/prepare-agent.sh"
+
+    - name: draft
+      runAfter:
+        - prepare-agent
+      workspaces:
+        - name: work
+          workspace: work
+      params:
+        - name: issue-number
+          value: $(params.issue-number)
+        - name: issue-title
+          value: $(params.issue-title)
+        - name: issue-body
+          value: $(params.issue-body)
+      taskSpec:
+        params:
+          - name: issue-number
+            type: string
+          - name: issue-title
+            type: string
+          - name: issue-body
+            type: string
+        workspaces:
+          - name: work
+            mountPath: /workspace
+        volumes:
+          - name: scripts
+            configMap:
+              name: ai-spec-scripts
+              defaultMode: 0755
+        steps:
+          - name: draft
+            image: alpine:3.22
+            workingDir: /workspace
+            volumeMounts:
+              - name: scripts
+                mountPath: /scripts
+                readOnly: true
+            env:
+              - name: AGENT_NAME
+                value: ai-spec-$(params.issue-number)
+              - name: ISSUE_NUMBER
+                value: $(params.issue-number)
+              - name: ISSUE_TITLE
+                value: $(params.issue-title)
+              - name: ISSUE_BODY
+                value: $(params.issue-body)
+              - name: WORKSPACE
+                value: /workspace
+              - name: KAGENT_API_URL
+                value: http://kagent-controller.kagent.svc.cluster.local:8083
+              - name: KAGENT_NAMESPACE
+                value: kagent
+              - name: KAGENT_CLI_VERSION
+                value: "1.1.0"
+            command: ["/bin/sh", "-c"]
+            args:
+              - "apk add --no-cache bash curl jq openssl ca-certificates >/dev/null && exec bash /scripts/draft-spec.sh"
+
+    - name: publish
+      runAfter:
+        - draft
+      workspaces:
+        - name: work
+          workspace: work
+      params:
+        - name: repo-full-name
+          value: $(params.repo-full-name)
+        - name: issue-number
+          value: $(params.issue-number)
+        - name: base-branch
+          value: $(params.base-branch)
+        - name: base-sha
+          value: $(params.base-sha)
+      taskSpec:
+        params:
+          - name: repo-full-name
+            type: string
+          - name: issue-number
+            type: string
+          - name: base-branch
+            type: string
+          - name: base-sha
+            type: string
+        workspaces:
+          - name: work
+            mountPath: /workspace
+        volumes:
+          - name: scripts
+            configMap:
+              name: ai-spec-scripts
+              defaultMode: 0755
+        steps:
+          - name: publish
+            image: alpine:3.22
+            workingDir: /workspace
+            volumeMounts:
+              - name: scripts
+                mountPath: /scripts
+                readOnly: true
+            env:
+              - name: GITHUB_APP_ID
+                valueFrom:
+                  secretKeyRef:
+                    name: github-app
+                    key: app-id
+              - name: GITHUB_APP_INSTALLATION_ID
+                valueFrom:
+                  secretKeyRef:
+                    name: github-app
+                    key: installation-id
+              - name: GITHUB_APP_PRIVATE_KEY
+                valueFrom:
+                  secretKeyRef:
+                    name: github-app
+                    key: private-key.pem
+              - name: REPO_FULL_NAME
+                value: $(params.repo-full-name)
+              - name: ISSUE_NUMBER
+                value: $(params.issue-number)
+              - name: BASE_BRANCH
+                value: $(params.base-branch)
+              - name: BASE_SHA
+                value: $(params.base-sha)
+              - name: SPEC_FILE
+                value: /workspace/out/spec.md
+            command: ["/bin/sh", "-c"]
+            args:
+              - "apk add --no-cache bash curl jq openssl ca-certificates >/dev/null && exec bash /scripts/publish-spec.sh"
+  finally:
+    - name: cleanup-agent
+      params:
+        - name: issue-number
+          value: $(params.issue-number)
+      taskSpec:
+        params:
+          - name: issue-number
+            type: string
+        volumes:
+          - name: scripts
+            configMap:
+              name: ai-spec-scripts
+              defaultMode: 0755
+        steps:
+          - name: cleanup-agent
+            image: alpine:3.22
+            volumeMounts:
+              - name: scripts
+                mountPath: /scripts
+                readOnly: true
+            env:
+              - name: AGENT_NAME
+                value: ai-spec-$(params.issue-number)
+              - name: KAGENT_NAMESPACE
+                value: kagent
+              - name: KUBE_API
+                value: https://kubernetes.default.svc
+              - name: SA_TOKEN_PATH
+                value: /var/run/secrets/kubernetes.io/serviceaccount/token
+              - name: SA_CA_PATH
+                value: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            command: ["/bin/sh", "-c"]
+            args:
+              - "apk add --no-cache bash curl jq ca-certificates >/dev/null && exec bash /scripts/cleanup-agent.sh"

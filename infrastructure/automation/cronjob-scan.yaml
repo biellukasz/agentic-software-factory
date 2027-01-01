@@ -1,0 +1,62 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ai-spec-scan
+  namespace: factory-automation
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 120
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: ai-spec-scan
+        spec:
+          serviceAccountName: ai-spec-scanner
+          restartPolicy: Never
+          volumes:
+            - name: scripts
+              configMap:
+                name: ai-spec-scripts
+                defaultMode: 0755
+          containers:
+            - name: scan
+              image: alpine:3.22
+              command: ["/bin/sh", "-c"]
+              args:
+                - "apk add --no-cache bash curl jq openssl ca-certificates >/dev/null && exec bash /scripts/scan-issues.sh"
+              env:
+                - name: GITHUB_APP_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: github-app
+                      key: app-id
+                - name: GITHUB_APP_INSTALLATION_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: github-app
+                      key: installation-id
+                - name: GITHUB_APP_PRIVATE_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: github-app
+                      key: private-key.pem
+                - name: REPO_FULL_NAME
+                  value: biellukasz/factory-payment-demo
+                - name: LABEL
+                  value: ai-spec
+                - name: BASE_BRANCH
+                  value: main
+                - name: NAMESPACE
+                  value: factory-automation
+                - name: MAX_RESTARTS
+                  value: "3"
+              volumeMounts:
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
