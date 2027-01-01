@@ -122,8 +122,8 @@ Limit 100000 grosze.
 
 - Include 100000?" "$spec" "outer fence stripped"
 calls="$(cat "$TMPDIR_TEST/kagent-calls.log")"
-assert_contains "$calls" "agent session create --agent ai-spec-7 --request-id ai-spec-7 -o json" "session create args"
-assert_contains "$calls" "agent invoke --session abc --file $workspace/out/prompt.md" "invoke args"
+assert_contains "$calls" "--api-url http://kagent.test --gateway-url http://kagent.test -n kagent agent session create --agent ai-spec-7 --request-id ai-spec-7 -o json" "session create args"
+assert_contains "$calls" "--api-url http://kagent.test --gateway-url http://kagent.test -n kagent agent invoke --session abc --file $workspace/out/prompt.md" "invoke args"
 
 # 2. CLI download verifies checksum and uses downloaded binary
 reset_case

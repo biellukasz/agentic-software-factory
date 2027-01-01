@@ -57,14 +57,16 @@ rm -f "$spec"
   printf '## Issue body\n\n%s\n' "$ISSUE_BODY"
 } > "$prompt"
 
-create_json="$("$KAGENT_BIN" --api-url "$KAGENT_API_URL" -n "$KAGENT_NAMESPACE" \
+create_json="$("$KAGENT_BIN" --api-url "$KAGENT_API_URL" --gateway-url "$KAGENT_API_URL" \
+  -n "$KAGENT_NAMESPACE" \
   agent session create --agent "$AGENT_NAME" --request-id "ai-spec-${ISSUE_NUMBER}" -o json)"
 session_id="$(jq -er .session.id <<<"$create_json")" || {
   echo "could not read session id from kagent response: ${create_json}" >&2
   exit 1
 }
 
-"$KAGENT_BIN" --api-url "$KAGENT_API_URL" -n "$KAGENT_NAMESPACE" \
+"$KAGENT_BIN" --api-url "$KAGENT_API_URL" --gateway-url "$KAGENT_API_URL" \
+  -n "$KAGENT_NAMESPACE" \
   agent invoke --session "$session_id" --file "$prompt" > "$raw"
 
 if grep -Fxq "Input required to continue this Session." "$raw"; then
