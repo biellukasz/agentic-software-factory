@@ -1,0 +1,13 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: openrouter-via-gateway
+  namespace: kagent
+spec:
+  provider: OpenAI
+  model: deepseek/deepseek-v4.1-flash-1214
+  apiKeySecret: agentgateway-client
+  apiKeySecretKey: AGENTGATEWAY_API_KEY
+  openAI:
+    apiFormat: chatCompletions
+    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1

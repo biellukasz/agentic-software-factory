@@ -1,0 +1,35 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: code-runner-via-gateway
+  namespace: kagent
+spec:
+  harnessRef:
+    name: kagent-default
+  template:
+    inline:
+      description: Writes and tests Python files in an isolated sandbox
+      modelConfig:
+        name: openrouter-via-gateway
+      systemPrompt: |
+        Create a standalone sandbox from the payment-demo template in namespace kagent.
+        The Git workspace is /data/workspace.
+        Use a unique request_id and a TTL of 900 seconds.
+        Write the requested files with write_sandbox_file using standard base64.
+        Run the requested test command inside the sandbox with start_sandbox_process.
+        Poll get_sandbox_process until the process exits, then read the output.
+        Report the observed test output and exit code. If a step fails, report it.
+        Delete the sandbox after collecting the result.
+      tools:
+        - mcp:
+            server:
+              kind: RemoteMCPServer
+              name: kagent-api
+            tools:
+              - create_sandbox
+              - get_sandbox
+              - write_sandbox_file
+              - start_sandbox_process
+              - get_sandbox_process
+              - read_sandbox_outputs
+              - delete_sandbox
