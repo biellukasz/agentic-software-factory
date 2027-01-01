@@ -19,7 +19,12 @@ done
 
 # kubectl diff also succeeds when a missing resource would be created only
 # in dry-run output with a nonzero exit code. Check existence explicitly.
-"${kubectl_lab[@]}" get appproject factory
-"${kubectl_lab[@]}" diff -f gitops/projects/factory.yaml
+for project in bootstrap factory tekton-platform metrics-server; do
+  "${kubectl_lab[@]}" get appproject "$project"
+  "${kubectl_lab[@]}" diff -f "gitops/projects/$project.yaml"
+done
 
-printf 'Argo CD workloads are ready and the factory project matches Git configuration.\n'
+"${kubectl_lab[@]}" get application factory-root
+"${kubectl_lab[@]}" diff -f gitops/bootstrap/root-application.yaml
+
+printf 'Argo CD workloads are ready and the AppProjects and root Application match Git configuration.\n'

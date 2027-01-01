@@ -28,5 +28,13 @@ helm upgrade --install argocd "$chart_dir/argo-cd-$ARGOCD_CHART_VERSION.tgz" \
   --wait \
   --timeout 10m
 
+for project in gitops/projects/bootstrap.yaml \
+  gitops/projects/factory.yaml \
+  gitops/projects/tekton-platform.yaml \
+  gitops/projects/metrics-server.yaml; do
+  kubectl --kubeconfig "$kubeconfig" --context "$context" \
+    apply -f "$project"
+done
+
 kubectl --kubeconfig "$kubeconfig" --context "$context" \
-  apply -f gitops/projects/factory.yaml
+  apply -f gitops/bootstrap/root-application.yaml

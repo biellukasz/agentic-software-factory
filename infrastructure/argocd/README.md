@@ -17,9 +17,12 @@ source ./activate.sh
 ```
 
 `bootstrap.sh` provides Kubernetes and Cilium. `bootstrap-gitops.sh`
-installs or upgrades Argo CD and applies the `factory` AppProject. The
-AppProject allows applications to target the existing factory namespaces.
-The GitOps bootstrap does not create an Application.
+installs or upgrades Argo CD, applies the AppProjects under
+`gitops/projects`, and applies the root `factory-root` Application. The
+root Application syncs `gitops/applications`, which creates the child
+Applications for Tekton, Metrics Server and the factory workloads.
+Automated sync policies let Argo CD create and self-heal those workloads
+from Git.
 
 ## Open the UI
 
