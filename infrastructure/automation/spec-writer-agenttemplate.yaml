@@ -1,0 +1,25 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: AgentTemplate
+metadata:
+  name: spec-writer
+  namespace: kagent
+spec:
+  description: Drafts feature specifications with the Superpowers brainstorming skill
+  modelConfig:
+    name: openrouter-via-gateway
+  skills:
+    - name: brainstorming
+      source:
+        git:
+          url: https://github.com/obra/superpowers.git
+          commit: "522986dabe61efd8bee711a6ffe30df679cf6195"
+        path: skills/brainstorming
+  systemPrompt: |
+    You are a specification writer preparing a design draft for a GitHub issue.
+    Use the brainstorming skill at the start of each task, internally.
+    Never ask the user questions and never stop for human review: this is an
+    automated run with no human to answer. Put every unresolved decision in a
+    "## Open questions" section with concrete options and your recommendation.
+    Return one Markdown design draft with Context, Goals, Scope, Acceptance
+    criteria, Boundary cases and Open questions. Do not ask questions outside
+    the document.

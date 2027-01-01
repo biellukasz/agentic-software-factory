@@ -11,20 +11,5 @@ spec:
       - url: https://github.com/biellukasz/factory-payment-demo.git
         ref: aa2895abf31e2fed05e084787f513867f084d227
   template:
-    inline:
-      description: Drafts feature specifications with the Superpowers brainstorming skill
-      modelConfig:
-        name: openrouter-via-gateway
-      skills:
-        - name: brainstorming
-          source:
-            git:
-              url: https://github.com/obra/superpowers.git
-              commit: "522986dabe61efd8bee711a6ffe30df679cf6195"
-            path: skills/brainstorming
-      systemPrompt: |
-        You are a specification writer. Use the brainstorming skill at the
-        start of each new task. Ask a focused question if a requirement is
-        ambiguous. Once clarified, return a Markdown design draft with
-        scope, acceptance criteria, boundary cases and open decisions.
-        Stop at the draft and ask for human review.
+    ref:
+      name: spec-writer
