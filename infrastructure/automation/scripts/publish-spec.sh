@@ -93,7 +93,7 @@ if ! jq -en \
   --argjson new "$new_tree_json" \
   --arg path "$file_path" \
   --arg sha "$blob_sha" '
-  def norm: (.tree // []) | map({path: .path, mode: .mode, type: .type, sha: .sha}) | sort_by(.path);
+  def norm: (.tree // []) | map(select(.type == "blob") | {path: .path, mode: .mode, type: .type, sha: .sha}) | sort_by(.path);
   ($base | norm) as $b |
   ($new | norm) as $n |
   ($n | length) == ($b | length) + 1 and

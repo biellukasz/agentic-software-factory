@@ -144,6 +144,15 @@ fi
 assert_contains "$(cat "$TMPDIR_TEST/err.log")" "checksum" "checksum error message"
 [[ ! -f "$TMPDIR_TEST/kagent-calls.log" || ! -s "$TMPDIR_TEST/kagent-calls.log" ]] || fail "kagent must not be invoked after checksum mismatch"
 
+# 3b. leading preamble before the first top-level heading is dropped
+reset_case
+printf '%s\n' 'Here is the final spec:' '' '# Real spec' '' 'Body' > "$TMPDIR_TEST/kagent-response.txt"
+"${common_env[@]}" KAGENT_BIN="$TMPDIR_TEST/bin/kagent-stub" ISSUE_TITLE=T ISSUE_BODY=B \
+  bash "$draft_script"
+assert_eq "# Real spec
+
+Body" "$(cat "$workspace/out/spec.md")" "preamble dropped"
+
 # 4. empty response fails without writing spec.md
 reset_case
 printf '   \n\n  ' > "$TMPDIR_TEST/kagent-response.txt"

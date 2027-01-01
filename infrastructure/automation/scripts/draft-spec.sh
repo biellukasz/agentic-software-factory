@@ -88,6 +88,12 @@ END {
     while (first <= last && lines[first] ~ /^[[:space:]]*$/) first++
     while (last >= first && lines[last] ~ /^[[:space:]]*$/) last--
   }
+  for (i = first; i <= last; i++) {
+    if (lines[i] ~ /^# /) {
+      first = i
+      break
+    }
+  }
   for (i = first; i <= last; i++) print lines[i]
 }' "$raw" > "$spec"
 

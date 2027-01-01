@@ -65,7 +65,7 @@ case "$method $url" in
     body="$(cat "$TMPDIR_TEST/tree-response.json" 2>/dev/null || echo '{"sha":"newtree"}')"
     ;;
   "GET $gh/git/trees/newtree?recursive=1")
-    body="$(cat "$TMPDIR_TEST/new-tree.json" 2>/dev/null || echo '{"tree":[{"path":"README.md","mode":"100644","type":"blob","sha":"readmesha"},{"path":"docs/specs/issue-7.md","mode":"100644","type":"blob","sha":"blobsha"}]}')"
+    body="$(cat "$TMPDIR_TEST/new-tree.json" 2>/dev/null || echo '{"tree":[{"path":"README.md","mode":"100644","type":"blob","sha":"readmesha"},{"path":"docs","mode":"040000","type":"tree","sha":"docstree"},{"path":"docs/specs","mode":"040000","type":"tree","sha":"specstree"},{"path":"docs/specs/issue-7.md","mode":"100644","type":"blob","sha":"blobsha"}]}')"
     ;;
   "POST $gh/git/commits")
     save_req commits.json
